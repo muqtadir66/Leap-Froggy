@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Leap Froggy</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            background: #87CEEB;
+        }
+        #game-container {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        canvas {
+            width: 100%;
+            height: 100%;
+            max-width: 450px; /* Mobile-friendly width */
+            border: none;
+        }
+        #ui-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 10;
+        }
+        #menu {
+            display: none;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            color: white;
+            font-family: Arial, sans-serif;
+            font-size: 24px;
+        }
+        .menu-btn {
+            background: #4CAF50;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            margin: 10px;
+            font-size: 18px;
+            cursor: pointer;
+            pointer-events: all;
+        }
+        #hud {
+            display: none;
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            color: white;
+            font-family: Arial, sans-serif;
+            font-size: 18px;
+            background: rgba(0,0,0,0.5);
+            padding: 5px 10px;
+            border-radius: 5px;
+        }
+        #hud-bottom {
+            position: absolute;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: white;
+            font-family: Arial, sans-serif;
+            font-size: 14px;
+            background: rgba(0,0,0,0.5);
+            padding: 6px 10px;
+            border-radius: 5px;
+            pointer-events: none;
+            z-index: 10;
+        }
+    </style>
+</head>
+<body>
+    <div id="game-container">
+        <canvas id="game-canvas"></canvas>
+    </div>
+    <div id="ui-overlay">
+        <div id="menu"></div>
+        <div id="hud"></div>
+        <div id="hud-bottom"></div>
+        <svg id="hud-svg" width="100%" height="100%" style="position: absolute; top: 0; left: 0; pointer-events: none;"></svg>
+        <div id="debug-panel" style="position: absolute; top: 60px; right: 20px; background: rgba(0,0,0,0.8); padding: 10px; border-radius: 5px; font-size: 12px; color: white; pointer-events: all;">
+            <div style="margin-bottom: 8px;">
+                <label for="gravity-input" style="display:inline-block; width:70px;">Gravity:</label>
+                <input type="number" id="gravity-input" min="-0.2" max="-0.005" step="0.001" value="-0.01" style="width:80px; margin-left:4px;">
+                <br>
+                <input type="range" id="gravity-slider" min="-0.2" max="-0.005" step="0.001" value="-0.01" style="width: 220px;">
+            </div>
+            <div style="margin-bottom: 8px;">
+                <label for="friction-input" style="display:inline-block; width:70px;">Friction:</label>
+                <input type="number" id="friction-input" min="0.10" max="0.99" step="0.01" value="0.98" style="width:80px; margin-left:4px;">
+                <br>
+                <input type="range" id="friction-slider" min="0.10" max="0.99" step="0.01" value="0.98" style="width: 220px;">
+            </div>
+            <div style="margin-bottom: 8px;">
+                <label for="angle-input" style="display:inline-block; width:70px;">Angle:</label>
+                <input type="number" id="angle-input" min="0" max="90" step="1" value="45" style="width:80px; margin-left:4px;">
+                <br>
+                <input type="range" id="angle-slider" min="0" max="90" step="1" value="45" style="width: 220px;">
+            </div>
+            <div style="margin-bottom: 12px;">
+                <label for="scale-input" style="display:inline-block; width:70px;">Scale:</label>
+                <input type="number" id="scale-input" min="0.05" max="2" step="0.05" value="1" style="width:80px; margin-left:4px;">
+                <br>
+                <input type="range" id="scale-slider" min="0.05" max="2" step="0.05" value="1" style="width: 220px;">
+            </div>
+            <button id="apply-btn" class="menu-btn" style="width: 100%;">Apply changes</button>
+        </div>
+    </div>
+    <script src="three.min.js"></script>
+    <script src="Game.js"></script>
+    <script src="Player.js"></script>
+    <script src="Environment.js"></script>
+    <script src="UI.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>
